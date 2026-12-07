@@ -60,7 +60,18 @@ remains the authoritative real-time decoder.
 See [docs/CMAJOR_MIDI.md](docs/CMAJOR_MIDI.md) for the patch manifests, MIDI
 mapping, and the explicit monophonic limitations.
 
-After installing the Cmajor command-line toolchain, run either patch:
+After installing the Cmajor command-line toolchain, the `sogitech-cmajor` wrapper provides a small CLI and Python-callable runner. It never downloads or installs Cmajor:
+
+```bash
+sogitech-cmajor check
+sogitech-cmajor test
+sogitech-cmajor play codec
+sogitech-cmajor play parameter-decoder
+```
+
+The `test` command invokes the existing Cmajor test file, which compiles both patch manifests. The Python API is `scripts.sogitech_cmajor.run_cmajor([...])`; it returns a `subprocess.CompletedProcess` with captured stdout/stderr. A missing compiler returns CLI exit code 2; compiler exit codes are passed through.
+
+After installing the Cmajor command-line toolchain, run either patch directly:
 
 ```bash
 cmaj play cmajor/sogitech_codec.cmajorpatch
