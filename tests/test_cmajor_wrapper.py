@@ -65,8 +65,8 @@ def test_python_api_captures_output(monkeypatch):
         return subprocess.CompletedProcess(command, 0, "Cmajor 1.x\n", "")
 
     monkeypatch.setattr(sogitech_cmajor.subprocess, "run", fake_subprocess_run)
-    result = sogitech_cmajor.run_cmajor(["--version"], executable="cmaj")
+    result = sogitech_cmajor.run_cmajor(["version"], executable="cmaj")
     assert result.stdout == "Cmajor 1.x\n"
-    assert seen["command"] == ["/usr/bin/cmaj", "--version"]
+    assert seen["command"] == ["/usr/bin/cmaj", "version"]
     assert seen["kwargs"]["stdout"] is subprocess.PIPE
     assert seen["kwargs"]["stderr"] is subprocess.PIPE
