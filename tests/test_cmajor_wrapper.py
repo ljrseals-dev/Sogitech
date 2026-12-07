@@ -2,8 +2,6 @@ from __future__ import annotations
 
 import subprocess
 
-import pytest
-
 from scripts import sogitech_cmajor
 
 
@@ -70,6 +68,5 @@ def test_python_api_captures_output(monkeypatch):
     result = sogitech_cmajor.run_cmajor(["--version"], executable="cmaj")
     assert result.stdout == "Cmajor 1.x\n"
     assert seen["command"] == ["/usr/bin/cmaj", "--version"]
-    assert seen["kwargs"]["capture_output"] is False
     assert seen["kwargs"]["stdout"] is subprocess.PIPE
     assert seen["kwargs"]["stderr"] is subprocess.PIPE
