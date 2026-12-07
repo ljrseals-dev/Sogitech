@@ -23,6 +23,7 @@ sogitech-dsp-codec = "scripts.demo_dsp_codec:main"
 sogitech-param-codec = "scripts.demo_param_codec:main"
 sogitech-neural-codec = "scripts.demo_neural_codec:main"
 sogitech-train-controller = "scripts.train_controller:main"
+sogitech-cmajor = "scripts.sogitech_cmajor:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
