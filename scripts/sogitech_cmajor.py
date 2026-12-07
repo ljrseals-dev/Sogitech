@@ -87,7 +87,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 1
         command = ["play", PATCHES[args.patch]]
     else:
-        command = ["--version"]
+        command = ["version"]
 
     try:
         result = run_cmajor(command, repo_root=root, executable=args.cmaj)
